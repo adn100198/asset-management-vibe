@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── PVI AM brand tokens ─────────────────────────────────────────────────── */
+:root {
+  --pvi-navy:  #193665;
+  --pvi-red:   #E32026;
+  --pvi-navy-dark: #142d54;
+  --pvi-red-dark:  #c71c21;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Thin, minimal scrollbar */
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb  { @apply bg-slate-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+}
+
+@layer components {
+  /* Monospaced numeric cells in tables */
+  .num {
+    @apply font-mono tabular-nums text-right;
+  }
+
+  /* PnL colour helpers */
+  .pnl-pos { @apply text-emerald-600; }
+  .pnl-neg { @apply text-red-500; }
+  .pnl-neu { @apply text-slate-500; }
+}
